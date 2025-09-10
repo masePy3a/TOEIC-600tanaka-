@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>tanaka english 600点</title>
+    <link rel="manifest" href="manifest.json">
+    <style>
+        /* スタイルシート */
+        body {
+            font-family: 'Arial', sans-serif;
+            background-image: url('1.png');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            color: #333;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+            margin: auto;
+            background-color: rgba(255, 255, 255, 0.8); /* 背景を半透明にする */
+            padding: 20px;
+            border-radius: 10px;
+            box-sizing: border-box;
+        }
+        .content {
+            flex: 1;
+            margin: 10px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+        .clock-container {
+            width: 100%;
+            max-width: 400px;
+            height: 100px; /* 高さを調整 */
+            border: 10px solid silver; /* 銀色の枠 */
+            border-radius: 50% / 25%; /* 横長楕円 */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: blue; /* 青の背景色 */
+            margin-bottom: 10px; /* マージンを調整 */
+            position: relative;
+            box-sizing: border-box;
+        }
+        .clock {
+            font-size: 30px; /* サイズを調整 */
+            font-weight: bold;
+            color: white; /* 白色の文字 */
+        }
+        .date {
+            font-size: 20px; /* サイズを調整 */
+            color: white; /* 白色の文字 */
+            position: absolute;
+            bottom: 5px; /* 位置を調整 */
+        }
+        /* テキストのフォントサイズを変更 */
+        p {
+            font-size: 30px; /* サイズを調整 */
+            text-align: center; /* 中央揃え */
+        }
+        /* テキストの文字色を変更 */
+        h1 {
+            font-size: 40px; /* サイズを調整 */
+            color: #ff6699;
+            text-align: center;
+        }
+        h2 {
+            font-size: 40px; /* サイズを調整 */
+            color: rgb(116, 110, 112);
+            text-align: center;
+        }
+        body {
+            font-size: 20px; /* サイズを調整 */
+        }
+        /* ボタンのスタイル */
+        .button {
+            display: inline-block;
+            padding: 15px 30px; /* サイズを調整 */
+            font-size: 20px; /* サイズを調整 */
+            background-color: #aad900ff;
+            color: white;
+            border: none;
+            border-radius: 25px; /* ボタンを丸くする */
+            cursor: pointer;
+            margin: 5px; /* マージンを調整 */
+            width: 100%;
+            max-width: 300px;
+            box-sizing: border-box;
+        }
+        /* ボタンの色を変更 */
+        .button:hover {
+            background-color: #005bb5;
+        }
+        /* ヒントのスタイル */
+        .hint {
+            font-size: 30px; /* サイズを調整 */
+            color: #c60;
+            margin-top: 10px; /* マージンを調整 */
+        }
+        @media (max-width: 600px) {
+            .clock {
+                font-size: 20px; /* スマホ用にサイズ調整 */
+            }
+            .date {
+                font-size: 15px; /* スマホ用にサイズ調整 */
+            }
+            p {
+                font-size: 20px; /* スマホ用にサイズ調整 */
+            }
+            h1, h2 {
+                font-size: 30px; /* スマホ用にサイズ調整 */
+            }
+            .button {
+                font-size: 15px; /* スマホ用にサイズ調整 */
+                padding: 10px 20px; /* スマホ用にサイズ調整 */
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="clock-container">
+            <div id="clock" class="clock"></div>
+            <div id="date" class="date"></div>
+        </div>
+        <div class="content">
+            <h1>-English conversation-</h1>
+            <h2>question words</h2>
+            <div id="quiz">
+                <p id="question"></p>
+                <button class="button" onclick="checkAnswer(0)"></button>
+                <button class="button" onclick="checkAnswer(1)"></button>
+                <button class="button" onclick="checkAnswer(2)"></button>
+                <p id="result"></p>
+                <p id="hint" class="hint"></p>
+                <button class="button" onclick="speakQuestion()">Play Question</button>
+                <button class="button" onclick="speakHint()">Play Hint</button>
+            </div>
+        </div>
+    </div>
+    <script>
+        // JavaScriptコード
+        window.addEventListener('resize', function() {
+            var width = window.innerWidth;
+            console.log('ウィンドウの幅: ' + width + 'px');
+        });
+
+        // デジタル時計を更新する関数
+        function updateClock() {
+            var now = new Date();
+            var hours = now.getUTCHours() + 9; // 日本時間に変更
+            var minutes = now.getUTCMinutes();
+            var seconds = now.getUTCSeconds();
+            var year = now.getFullYear();
+            var month = now.getMonth() + 1; // 月は0から始まるので+1
+            var day = now.getDate();
+
+            // 時間が24を超えた場合の処理
+            if (hours >= 24) {
+                hours -= 24;
+            }
+
+            // 2桁表示にするための処理
+            hours = hours < 10 ? '0' + hours : hours;
+            minutes = minutes < 10 ? '0' + minutes : minutes;
+            seconds = seconds < 10 ? '0' + seconds : seconds;
+
+            var timeString = hours + ':' + minutes + ':' + seconds;
+            var dateString = year + '/' + month + '/' + day;
+            document.getElementById('clock').textContent = timeString;
+            document.getElementById('date').textContent = dateString;
+        }
+
+        // 1秒ごとに時計を更新
+        setInterval(updateClock, 1000);
+
+        // 初期表示のために一度関数を呼び出す
+        updateClock();
+
+        const quizQuestions = [
+    {
+        question: "stern",
+        choices: ["厳格な", "断固たる", "不十分な"],
+        correctAnswer: 0,
+        hint: "He gave a stern warning to the team."
+    },
+    {
+        question: "habit",
+        choices: ["嘘", "習慣", "秘訣"],
+        correctAnswer: 1,
+        hint: "He has a habit of biting his nails."
+    },
+    {
+        question: "nerve",
+        choices: ["神経", "無駄", "不利"],
+        correctAnswer: 0,
+        hint: "The nerve in his arm was damaged."
+    },
+    {
+        question: "souvenir",
+        choices: ["縫物", "みやげ", "作品"],
+        correctAnswer: 1,
+        hint: "I bought a souvenir from the trip."
+    },
+    {
+        question: "global",
+        choices: ["無神経な", "世界的な", "建設的な"],
+        correctAnswer: 1,
+        hint: "Climate change is a global issue."
+    },
+    {
+        question: "reduction",
+        choices: ["断り", "削減", "崇拝"],
+        correctAnswer: 1,
+        hint: "The company announced a reduction in prices."
+    },
+    {
+        question: "retain",
+        choices: ["捨てる", "保持する", "無視する"],
+        correctAnswer: 1,
+        hint: "The sponge can retain water."
+    },
+    {
+        question: "scant",
+        choices: ["乏しい", "過剰な", "不誠実な"],
+        correctAnswer: 0,
+        hint: "The evidence was scant and inconclusive."
+    },
+    {
+        question: "haste",
+        choices: ["急ぎ", "性格", "肘"],
+        correctAnswer: 0,
+        hint: "In his haste, he forgot his wallet."
+    },
+    {
+        question: "inclination",
+        choices: ["傾斜", "材料", "気候"],
+        correctAnswer: 0,
+        hint: "She has an inclination to procrastinate."
+    },
+    {
+        question: "scarce",
+        choices: ["贅沢な", "希少な", "怖い"],
+        correctAnswer: 1,
+        hint: "Water is scarce in the desert."
+    },
+    
+    {
+        question: "priority",
+        choices: ["前任者", "優先", "不都合"],
+        correctAnswer: 1,
+        hint: "Safety is our top priority."
+    },
+    {
+        question: "definite",
+        choices: ["明確", "拒否", "努力"],
+        correctAnswer: 0,
+        hint: "We need a definite answer by tomorrow."
+    },
+    {
+        question: "interpret",
+        choices: ["解釈する", "遮断する", "弁護する"],
+        correctAnswer: 0,
+        hint: "Can you interpret this data for me?"
+    },
+    {
+        question: "par",
+        choices: ["不足", "同等", "拒否"],
+        correctAnswer: 1,
+        hint: "His performance was below par."
+    },
+    {
+        question: "distinct",
+        choices: ["別な", "工程", "不思議な"],
+        correctAnswer: 0,
+        hint: "There are distinct differences between the two."
+    },
+    {
+        question: "machinery",
+        choices: ["機械", "装飾品", "設計書"],
+        correctAnswer: 0,
+        hint: "The factory is full of modern machinery."
+    },
+    {
+        question: "appliance",
+        choices: ["器具", "乗り物", "優良品"],
+        correctAnswer: 0,
+        hint: "The kitchen appliance is very useful."
+    },
+    {
+        question: "comply with",
+        choices: ["違反する", "従う", "拒否する"],
+        correctAnswer: 1,
+        hint: "You must comply with the rules."
+    },
+    {
+        question: "shred",
+        choices: ["影", "守る", "破片"],
+        correctAnswer: 2,
+        hint: "He tore the paper into shreds."
+    },
+    {
+        question: "withdraw",
+        choices: ["撤回する", "預ける", "承認する"],
+        correctAnswer: 0,
+        hint: "She decided to withdraw her application."
+    },
+    {
+        question: "triple",
+        choices: ["3倍", "割る", "引く"],
+        correctAnswer: 0,
+        hint: "The company reported a triple increase in profits."
+    },
+    {
+        question: "duplicate",
+        choices: ["難しい", "二重", "外交的な"],
+        correctAnswer: 1,
+        hint: "This is a duplicate of the original document."
+    },
+    {
+        question: "dye",
+        choices: ["染料", "固形", "人工知能"],
+        correctAnswer: 0,
+        hint: "She used a natural dye for the fabric."
+    },
+            {
+                question: "administrative",
+                choices: ["管理", "交代", "広告"],
+                correctAnswer: 0,
+                hint: "The administrative staff is responsible for managing the office."
+            },
+            {
+                question: "extensive",
+                choices: ["在庫", "詳細", "書類"],
+                correctAnswer: 1,
+                hint: "The report provides an extensive analysis of the data."
+            },
+            {
+                question: "assign",
+                choices: ["追跡", "割り当て","任命"],
+                correctAnswer: 2,
+                hint: "The manager will assign tasks to the team members."
+            },
+            {
+                question: "affordable",
+                choices: ["有効な", "委任", "手ごろな"],
+                correctAnswer: 2,
+                hint: "The store offers affordable prices on all items."
+            },
+            {
+                question: "renovate",
+                choices: ["すぐに", "改装する", "可能性"],
+                correctAnswer: 1,
+                hint: "They plan to renovate the old building next year."
+            },
+            {
+                question: "orientation",
+                choices: ["説明会", "求める", "紹介先"],
+                correctAnswer: 0,
+                hint: "New employees must attend an orientation session."
+            },
+            {
+                question: "renowned",
+                choices: ["地位", "決定", "名高い、著名な"],
+                correctAnswer: 2,
+                hint: "The scientist is renowned for her groundbreaking research."
+            },
+            {
+                question: "appropriate",
+                choices: ["適した", "同意", "掲載されそう"],
+                correctAnswer: 0,
+                hint: "Please wear appropriate attire for the meeting."
+            },
+            {
+                question: "ingredient",
+                choices: ["規制", "（料理の）材料", "班"],
+                correctAnswer: 1,
+                hint: "The recipe calls for fresh ingredients."
+            },
+            {
+                question: "storage",
+                choices: ["貯蔵", "見積", "集める"],
+                correctAnswer: 0,
+                hint: "We need more storage space for our supplies."
+            },
+            {
+                question: "defective",
+                choices: ["維持", "同意", "欠陥のある"],
+                correctAnswer: 2,
+                hint: "The product was returned because it was defective."
+            },
+            {
+                question: "patron",
+                choices: ["大幅な", "愛用者、利用者", "否決"],
+                correctAnswer: 1,
+                hint: "The library has many loyal patrons."
+            },
+            {
+                question: "remodel",
+                choices: ["改装中", "過去", "改築中"],
+                correctAnswer: 2,
+                hint: "They decided to remodel the kitchen."
+            },
+            {
+                question: "appliance",
+                choices: ["電化製品", "応募者", "得る"],
+                correctAnswer: 0,
+                hint: "The kitchen is equipped with modern appliances."
+            },
+            {
+                question: "contribute",
+                choices: ["他に負けない", "直ぐに", "貢献する"],
+                correctAnswer: 2,
+                hint: "Everyone is encouraged to contribute to the project."
+            },
+            {
+                question: "promptly",
+                choices: ["ちょうど", "準備", "過剰"],
+                correctAnswer: 0,
+                hint: "Please respond promptly to the invitation."
+            },
+            {
+                question: "didicated",
+                choices: ["証明", "献身的な", "否決"],
+                correctAnswer: 1,
+                hint: "She is a dedicated teacher who cares about her students."
+            },
+            {
+                question: "exceptional",
+                choices: ["転勤", "相当する、代表", "並外れた"],
+                correctAnswer: 2,
+                hint: "He has shown exceptional talent in his work."
+            },
+            {
+                question: "specify",
+                choices: ["記されている、明記する", "集める", "捨てる"],
+                correctAnswer: 0,
+                hint: "Please specify your dietary restrictions on the form."
+            },
+            {
+                question: "evaluate",
+                choices: ["評価する", "集める", "捨てる"],
+                correctAnswer: 0,
+                hint: "The committee will evaluate the proposals."
+            },
+            {
+                question: "circulation",
+                choices: ["記されている、明記する", "発行部数、流通", "捨てる"],
+                correctAnswer: 1,
+                hint: "The newspaper has a wide circulation."
+            },
+            {
+                question: "completion",
+                choices: ["完了、終了", "集める", "捨てる"],
+                correctAnswer: 0,
+                hint: "The project is nearing completion."
+            },
+            {
+                question: "relevant",
+                choices: ["評価する", "集める", "関連した"],
+                correctAnswer: 2,
+                hint: "Please provide all relevant information."
+            },
+            {
+                question: "thorough",
+                choices: ["終える", "徹底的な", "捨てる"],
+                correctAnswer: 1,
+                hint: "The report was thorough and detailed."
+            },
+            {
+                question: "preference",
+                choices: ["好み、希望", "集める", "捨てる"],
+                correctAnswer: 0,
+                hint: "Do you have a preference for a meeting time?"
+            },
+            {
+                question: "accesible",
+                choices: ["記されている、明記する", "行ける、利用できる", "捨てる"],
+                correctAnswer: 1,
+                hint: "The building is accessible to people with disabilities."
+            },
+            {
+                question: "coverage",
+                choices: ["報道", "全体", "読み物"],
+                correctAnswer: 0,
+                hint: "The event received extensive media coverage."
+            },
+            {
+                question: "fairly",
+                choices: ["同様に", "かなり", "雰囲気"],
+                correctAnswer: 1,
+                hint: "The test was fairly difficult."
+            },
+            {
+                question: "absolutely",
+                choices: ["完全に", "同様に", "均等に"],
+                correctAnswer: 0,
+                hint: "I am absolutely certain about my decision."
+            },
+            {
+                question: "practical",
+                choices: ["重要な", "実務の", "非公式の"],
+                correctAnswer: 1,
+                hint: "She has a practical approach to problem-solving."
+            },
+            {
+    question: "vendor",
+    choices: ["顧客", "販売者", "仲介者"],
+    correctAnswer: 1,
+    hint: "The street vendor sold fresh fruit every morning."
+  },
+  {
+    question: "query",
+    choices: ["疑問", "検索", "質問"],
+    correctAnswer: 2,
+    hint: "She sent a query about the delivery status."
+  },
+  {
+    question: "isolated",
+    choices: ["分離された", "孤立した", "隔離された"],
+    correctAnswer: 1,
+    hint: "The village was isolated after the storm."
+  },
+  {
+    question: "imprecation",
+    choices: ["呪い", "祈り", "誓い"],
+    correctAnswer: 0,
+    hint: "He shouted an imprecation in anger."
+  },
+  {
+    question: "previously",
+    choices: ["以前に", "直前に", "過去に"],
+    correctAnswer: 0,
+    hint: "She had previously worked in marketing."
+  },
+  {
+    question: "verify",
+    choices: ["検証する", "証明する", "確認する"],
+    correctAnswer: 2,
+    hint: "Please verify your email address before continuing."
+  },
+  {
+    question: "incredibly",
+    choices: ["信じられないほど", "非常に", "驚くほど"],
+    correctAnswer: 0,
+    hint: "The view from the mountain was incredibly beautiful."
+  },
+  {
+    question: "disability",
+    choices: ["不自由", "障害", "欠陥"],
+    correctAnswer: 1,
+    hint: "He overcame his disability through determination."
+  },
+  {
+    question: "locate",
+    choices: ["探す", "位置づける", "見つける"],
+    correctAnswer: 2,
+    hint: "Can you locate the missing file?"
+  },
+  {
+    question: "destructive",
+    choices: ["危険な", "有害な", "破壊的な"],
+    correctAnswer: 2,
+    hint: "The hurricane was extremely destructive."
+  },
+  {
+    question: "primary",
+    choices: ["主要な", "第一の", "基本的な"],
+    correctAnswer: 0,
+    hint: "Our primary goal is customer satisfaction."
+  },
+  {
+    question: "principal",
+    choices: ["教頭", "主要な", "校長"],
+    correctAnswer: 2,
+    hint: "The school principal gave a speech at the ceremony."
+  },
+  {
+    question: "remake",
+    choices: ["再構成", "再制作", "再現"],
+    correctAnswer: 1,
+    hint: "They released a remake of the classic movie."
+  },
+  {
+    question: "remarkable",
+    choices: ["素晴らしい", "驚くべき", "注目すべき"],
+    correctAnswer: 2,
+    hint: "Her progress was truly remarkable."
+  },
+  {
+    question: "remarkably",
+    choices: ["驚くほど", "著しく", "非常に"],
+    correctAnswer: 1,
+    hint: "He recovered remarkably fast after surgery."
+  },
+  {
+    question: "consultant",
+    choices: ["専門家", "相談者", "顧問"],
+    correctAnswer: 2,
+    hint: "The company hired a consultant to improve efficiency."
+  },
+  {
+    question: "consultation",
+    choices: ["相談", "協議", "診察"],
+    correctAnswer: 0,
+    hint: "We had a consultation with the legal team."
+  },
+  {
+    question: "obligation",
+    choices: ["責任", "契約", "義務"],
+    correctAnswer: 2,
+    hint: "He felt a moral obligation to help."
+  },
+  {
+    question: "obligate",
+    choices: ["義務づける", "違反", "責任を負わせる"],
+    correctAnswer: 0,
+    hint: "The contract will obligate you to deliver on time."
+  },
+  {
+    question: "oblige",
+    choices: ["強いる", "喜ばせる", "義務を負わせる"],
+    correctAnswer: 2,
+    hint: "I’m obliged to follow the company’s rules."
+  },
+  {
+    question: "resign",
+    choices: ["辞任する", "退職する", "降りる"],
+    correctAnswer: 0,
+    hint: "She decided to resign from her position."
+  },
+  {
+    question: "resignation",
+    choices: ["退職願", "辞任", "辞表"],
+    correctAnswer: 2,
+    hint: "His resignation shocked the entire team."
+  },
+  {
+    question: "secure",
+    choices: ["確保する", "安全にする", "守る"],
+    correctAnswer: 0,
+    hint: "We need to secure the building before the storm."
+  },
+  {
+    question: "security",
+    choices: ["警備", "保障", "安全"],
+    correctAnswer: 2,
+    hint: "Airport security was very strict."
+  },
+  {
+    question: "securely",
+    choices: ["安全に", "しっかりと", "確実に"],
+    correctAnswer: 0,
+    hint: "The documents were stored securely."
+  },
+  {
+    question: "strive",
+    choices: ["奮闘する", "努力する", "目指す"],
+    correctAnswer: 0,
+    hint: "We strive to provide the best service."
+  },
+  {
+    question: "timeline",
+    choices: ["旅程表", "時間軸", "進行表"],
+    correctAnswer: 1,
+    hint: "The project timeline was extended by two weeks."
+  },
+  {
+    question: "urge",
+    choices: ["急がす", "強く勧める", "促す"],
+    correctAnswer: 2,
+    hint: "I urge you to reconsider your decision."
+  },
+  {
+    question: "acknowledge",
+    choices: ["受け入れる", "認める", "感謝する"],
+    correctAnswer: 1,
+    hint: "He refused to acknowledge his mistake."
+  },
+  {
+    question: "acknowledgement",
+    choices: ["認証", "認識", "承認"],
+    correctAnswer: 2,
+    hint: "She gave a nod of acknowledgement."
+  },
+  {
+    question: "diverse",
+    choices: ["多様な", "異なる", "様々な"],
+    correctAnswer: 0,
+    hint: "The team is made up of diverse backgrounds."
+  },
+  {
+    question: "diversity",
+    choices: ["多様性", "多文化", "異質性"],
+    correctAnswer: 0,
+    hint: "We value diversity in our workplace."
+  },
+  {
+    question: "diversify",
+    choices: ["分散する", "多様化する", "広げる"],
+    correctAnswer: 1,
+    hint: "The company plans to diversify its product line."
+  },
+  {
+    question: "transaction",
+    choices: ["処理", "取引", "売買"],
+    correctAnswer: 1,
+    hint: "The transaction was completed successfully."
+  },
+  {
+    question: "essential",
+    choices: ["不可欠な", "重要な", "本質的な"],
+    correctAnswer: 0,
+    hint: "Water is essential for survival."
+  },
+  {
+    question: "essence",
+    choices: ["本物", "要点", "本質"],
+    correctAnswer: 2,
+    hint: "The essence of the story is love and sacrifice."
+  },
+  {
+    question: "essentially",
+    choices: ["本質的に", "基本的に", "根本的に"],
+    correctAnswer: 0,
+    hint: "The two ideas are essentially the same."
+  },
+  {
+    question: "indispensable",
+    choices: ["不可欠な", "必要な", "欠かせない"],
+    correctAnswer: 0,
+    hint: "She is an indispensable member of the team."
+  },
+  {
+    question: "integral",
+    choices: ["不可欠な", "統合された", "重要な"],
+    correctAnswer: 0,
+    hint: "Trust is integral to a strong relationship."
+  }
+
+ ];
+
+        let currentQuestion = 0;
+        let incorrectQuestions = JSON.parse(localStorage.getItem('incorrectQuestions')) || [];
+
+        function displayQuestion() {
+            let questionIndex = incorrectQuestions.length > 0 ? incorrectQuestions[0] : currentQuestion;
+            document.getElementById("question").textContent = '『' + quizQuestions[questionIndex].question + '』';
+            for (let i = 0; i < 3; i++) {
+                document.getElementsByTagName("button")[i].textContent = quizQuestions[questionIndex].choices[i];
+            }
+            document.getElementById("hint").textContent = ""; // ヒントをクリア
+        }
+
+        function checkAnswer(choice) {
+            let questionIndex = incorrectQuestions.length > 0 ? incorrectQuestions[0] : currentQuestion;
+            if (choice === quizQuestions[questionIndex].correctAnswer) {
+                document.getElementById("result").textContent = "Correct!";
+                if (incorrectQuestions.length > 0) {
+                    incorrectQuestions.shift();
+                    localStorage.setItem('incorrectQuestions', JSON.stringify(incorrectQuestions));
+                } else {
+                    currentQuestion++;
+                }
+                if (currentQuestion < quizQuestions.length || incorrectQuestions.length > 0) {
+                    displayQuestion();
+                } else {
+                    document.getElementById("question").textContent = "Quiz completed! よくやった";
+                }
+            } else {
+                document.getElementById("result").textContent = "Incorrect. Try again! 何が違う？";
+                document.getElementById("hint").textContent = quizQuestions[questionIndex].hint; // ヒントを表示
+                if (!incorrectQuestions.includes(questionIndex)) {
+                    incorrectQuestions.push(questionIndex);
+                    localStorage.setItem('incorrectQuestions', JSON.stringify(incorrectQuestions));
+                }
+            }
+        }
+
+        // 音声再生用の関数
+        function speak(text) {
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'en-US'; // 言語を英語に設定
+            speechSynthesis.speak(utterance);
+        }
+
+        function speakQuestion() {
+            const questionIndex = incorrectQuestions.length > 0 ? incorrectQuestions[0] : currentQuestion;
+            const questionText = quizQuestions[questionIndex].question;
+            speak(questionText);
+        }
+
+        function speakHint() {
+            const questionIndex = incorrectQuestions.length > 0 ? incorrectQuestions[0] : currentQuestion;
+            const hintText = quizQuestions[questionIndex].hint;
+            speak(hintText);
+        }
+
+        // Initialize the quiz
+        displayQuestion();
+
+        // サービスワーカーの登録
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('/service-worker.js')
+            .then(function(registration) {
+                console.log('Service Worker registered with scope:', registration.scope);
+            }).catch(function(error) {
+                console.log('Service Worker registration failed:', error);
+            });
+        }
+    </script>
+</body>
+</html>
